@@ -1,15 +1,36 @@
 name: Update badges
 
-on: 
+on:
   schedule:
-    # Runs at 3pm UTC
+    # Runs daily at 3pm UTC
     - cron: "0 15 * * *"
+  workflow_dispatch: # Lets you click "Run workflow" manually
+
+permissions:
+  contents: write
+
 jobs:
   update-readme:
     name: Update Readme with badges
     runs-on: ubuntu-latest
     steps:
-      - name: Badges - Readme
-        uses: pemtajo/badge-readme@main
-        with:       
-          CREDLY_USER: jervlapsley # optional, but default will use the same from github
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch Credly badges and update README
+        env:
+          CREDLY_USER: jervlapsley
+          BADGE_SIZE: "80"
+        run: python .github/scripts/update_badges.py
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add README.md
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update Credly badges" && git push)
