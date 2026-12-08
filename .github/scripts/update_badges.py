@@ -7,7 +7,7 @@ CREDLY_USER = os.environ.get("CREDLY_USER", "jervlapsley")
 BADGE_SIZE = os.environ.get("BADGE_SIZE", "80")
 README_PATH = "README.md"
 
-url = f"https://credly.com{CREDLY_USER}/badges.json"
+url = f"https://credly.com/{CREDLY_USER}/badges.json"
 req = urllib.request.Request(
     url,
     headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0"},
