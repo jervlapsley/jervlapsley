@@ -2,16 +2,6 @@
 
 i am learning how the internet works — currently pursuing bsc in network engineering & security.
 
-## Interests
-- networking
-- tinkering [robotics]
-
-## Hobbies
-- things that go vroom vroom [f1, karting]
-- gaming [vroom voom, pew pew, LoL]
-- cooking [any delicous cuisine]
-- gym [pr: bench-225, deadlift-375, squat-205ish, cardio-whatisthat?] 
-
 ## Certs
 <!--START_SECTION:badges-->
 [![CCNA](https://images.credly.com/size/80x80/images/683783d8-eaac-4c37-a14d-11bd8a36321d/ccna_600.png)](https://www.credly.com/badges/a758a38a-0b4d-4f66-9115-af8dc8e82012)
